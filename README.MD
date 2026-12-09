@@ -1,145 +1,54 @@
 # To-Do List com IA
 
-Projeto desenvolvido para praticar PHP, integração com API e uso de Inteligência Artificial em uma aplicação web simples.
+Projeto de portfólio em PHP que permite cadastrar, concluir e excluir tarefas. A integração com a API do Gemini sugere prioridades e uma ordem de execução com base na lista.
 
-## Sobre o projeto
+## Como rodar localmente
 
-Este projeto é uma To-Do List com integração de IA. O usuário pode cadastrar tarefas e gerar dicas/sugestões com Inteligência Artificial usando a API do Gemini.
-
-O objetivo principal é praticar conceitos de backend, integração com APIs, organização de projeto e boas práticas para portfólio no GitHub.
-
-Este projeto ainda está em desenvolvimento, mas já possui uma versão básica funcional.
-
-## Funcionalidades
-
-- Cadastro de tarefas
-- Exibição das tarefas na tela
-- Integração com a API do Gemini
-- Geração de dicas com IA com base nas tarefas cadastradas
-- Interface simples desenvolvida com HTML e CSS
-- Uso de arquivo `.env` para proteger a chave da API
-
-## Tecnologias utilizadas
-
-- PHP
-- HTML
-- CSS
-- Gemini API
-- XAMPP
-- Git e GitHub
-
-## 📁 Estrutura do projeto
-
-```
-TODO-IA/
-│
-├── includes/
-│   └── gemini.php
-│
-├── .env.example
-├── .gitignore
-├── index.php
-├── style.css
-└── README.md
-```
-
-## Variáveis de ambiente (Configuração da API)
-
-
-Este projeto utiliza um arquivo `.env` para armazenar a chave da API do Gemini.
-
-O arquivo `.env` real não deve ser enviado para o GitHub, pois contém informações sensíveis.
-
-Para configurar o projeto, crie um arquivo chamado `.env` na raiz do projeto com base no arquivo `.env.example`.
-
-Exemplo:
-
-```env
-GEMINI_API_KEY=sua_chave_aqui
-
-
-## ⚙️ Como rodar o projeto localmente
-
-### 1. Clone o repositório
+Requisitos para executar a lista: PHP 8.0 ou superior. Para gerar sugestões, ative também a extensão cURL do PHP e configure uma chave da API do Gemini. A lista funciona sem chave.
 
 ```bash
-git clone https://github.com/seu-usuario/todo-list-ia-php.git
+git clone https://github.com/matheusvfborges/todo-list-ia-php.git
+cd todo-list-ia-php
+php -S 127.0.0.1:8000
 ```
 
-### 2. Mova a pasta para o diretório do XAMPP
+Abra [http://127.0.0.1:8000](http://127.0.0.1:8000). No Windows com XAMPP, se `php` estiver fora do PATH, execute `C:\xampp\php\php.exe -S 127.0.0.1:8000` no PowerShell, dentro da pasta do projeto.
 
-Coloque a pasta do projeto dentro de:
+## Como ativar as sugestões
 
-```txt
-C:\xampp\htdocs
+Defina `GEMINI_API_KEY` no terminal e inicie o servidor PHP no mesmo terminal. Se o servidor já estiver rodando, reinicie-o após configurar a variável.
+
+**PowerShell**
+
+```powershell
+$env:GEMINI_API_KEY = "sua_chave_aqui"
+C:\xampp\php\php.exe -S 127.0.0.1:8000
 ```
 
-Exemplo:
+**Linux ou macOS**
 
-```txt
-C:\xampp\htdocs\TODO-IA
+```bash
+export GEMINI_API_KEY="sua_chave_aqui"
+php -S 127.0.0.1:8000
 ```
 
-### 3. Configure o arquivo `.env`
+O modelo padrão é `gemini-3.5-flash-lite`. A variável opcional `GEMINI_MODEL` permite usar outro modelo disponível no seu projeto. Se você usava um arquivo `.env` na versão anterior, transfira a configuração para a variável de ambiente e guarde o arquivo fora da pasta servida. Mantenha a chave fora do Git.
 
-Crie um arquivo chamado `.env` na raiz do projeto e adicione sua chave da API do Gemini:
+## Como funciona
 
-```env
-GEMINI_API_KEY=sua_chave_aqui
-```
+- `index.php` recebe as ações e renderiza a interface.
+- `includes/gemini.php` envia as tarefas ao Gemini e trata falhas da API.
+- `style.css` define a aparência da aplicação.
 
-### 4. Inicie o Apache
+As tarefas ficam na sessão PHP do navegador. As sugestões são geradas sob demanda e o texto das tarefas é enviado ao Gemini quando você clica em **Gerar sugestões IA**.
 
-Abra o XAMPP Control Panel e inicie o serviço:
-
-```txt
-Apache
-```
-
-### 5. Acesse o projeto no navegador
-
-Abra o navegador e acesse:
-
-```txt
-http://localhost/TODO-IA
-```
-
-## Objetivo de aprendizado
-
-Este projeto foi criado com foco em aprendizado e prática dos seguintes conceitos:
-
-- Estrutura básica de uma aplicação PHP
-- Manipulação de formulários
-- Organização de arquivos em um projeto web
-- Integração com API externa
-- Uso de Inteligência Artificial em uma aplicação simples
-- Proteção de chaves sensíveis com `.env`
-- Versionamento de código com Git e GitHub
-
-## Status do projeto
-
- Projeto em desenvolvimento.
-
-A primeira versão funcional já está pronta, mas novas melhorias ainda podem ser adicionadas.
+Desenvolvido por Matheus Victor Ferreira Borges para praticar PHP, formulários, sessões e integração com APIs.
 
 ## Próximas melhorias
 
-- Melhorar a interface visual
-- Adicionar salvamento permanente das tarefas
-- Criar histórico de respostas geradas pela IA
-- Melhorar a organização do código PHP
-- Adicionar responsividade para celular
-- Criar tela de login
-- Separar melhor as responsabilidades do backend
-- Adicionar tratamento de erros mais completo
+- Persistir as tarefas fora da sessão.
+- Adicionar histórico de sugestões e melhorar a experiência no celular.
 
-
-## 👨‍💻 Autor
-
-Desenvolvido por **Matheus Victor Ferreira Borges**.
-
-Projeto criado para fins de estudo, prática e construção de portfólio na área de Backend e Inteligência Artificial.
-
-## 📄 Licença
+## Licença
 
 Este projeto é livre para fins de estudo e aprendizado.
